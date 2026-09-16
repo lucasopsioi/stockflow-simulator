@@ -1,6 +1,6 @@
 {
   "name": "stockflow-sim",
-  "version": "88.0.0",
+  "version": "89.0.0",
   "description": "Stock-flow weekly simulation dashboard",
   "main": "main.js",
   "author": "lucasopsioi",

@@ -767,7 +767,7 @@ function renderPivot(){
         if(!cells.length){ undo1('该层级在外推层没有数据'); return; }
         let extCur=0; cells.forEach(function(c){ extCur+=c.cur; });
         if(extCur<=0){
-          const hw={};
+          const histW={};
           node.items.forEach(function(it){
             const u2=it.u;
             const mi2=F.weekIndex(stx.maxPeriod);
@@ -778,9 +778,9 @@ function renderPivot(){
               const ok2=u2.audio?(w2.so!=null&&w2.so>0):(w2.so!=null);
               if(ok2)s2+=(w2.so||0);
             });
-            hw[pv2UKey(u2.country,u2.account,u2.model)]=s2;
+            histW[pv2UKey(u2.country,u2.account,u2.model)]=s2;
           });
-          cells.forEach(function(c){ c.cur=hw[c.k]||0; });
+          cells.forEach(function(c){ c.cur=histW[c.k]||0; });
         }
         const al=distStep(Math.round(v),cells.map(function(c){ return c.cur; }),(typeof src!=='undefined')?src:'distr');
         const und=[];
@@ -813,7 +813,7 @@ function renderPivot(){
       let futCur=0; cells.forEach(function(c){ futCur+=c.cur; }); __mk('futCur');
       if(futCur<=0){
         /* 现值全 0(如停售段拍复售):按各单元近26周历史 SO 占比兜底,保住渠道历史经验;历史也没有才均分 */
-        const hw={};
+        const histW={};
         node.items.forEach(function(it){
           const u2=it.u;
           const mi2=F.weekIndex(stx.maxPeriod);
@@ -824,9 +824,9 @@ function renderPivot(){
             const ok2=u2.audio?(w2.so!=null&&w2.so>0):(w2.so!=null);
             if(ok2)s2+=(w2.so||0);
           });
-          hw[u2.key]=s2;
+          histW[u2.key]=s2;
         });
-        cells.forEach(function(c){ c.cur=(hw[c.key]||0)/Math.max(1,bk.fut.length); });
+        cells.forEach(function(c){ c.cur=(histW[c.key]||0)/Math.max(1,bk.fut.length); });
       }
       __mk('zeroFallback');
       const a=pv2Agg(node.items,valMap,n); __mk('agg');
@@ -929,7 +929,7 @@ function pv2SyncSticky(el){
         if(i===1)th.style.left=w0+'px';
       });
     }
-  }catch(e){}
+  }catch(e){ reportErr(e,'page-统一取数入口'); }
 }
 /* 右键推演逻辑浮层:今年月=确定性因子分解;外推年=外推参数卡;历史=实际说明 */
 function pv2ShowLogic(td,e,nodeIdx,bks,src,curY){
