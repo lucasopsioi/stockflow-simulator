@@ -166,7 +166,7 @@ C.DIM_OF={
 C.curAgg=function(items,o){
   o=o||{}; let inv=0,daily=0,n=0,hasInv=false;
   items.forEach(function(it){ const c=it.cur||{}; n++;
-    const iv=(c.curInv!=null)?c.curInv:(o.invFallback==='inv1'?c.curInv1:null);
+    const iv=(o.invFallback==='none')?c.curInv:C.invCurOf(c);   // D3:默认回落 INV1;'none' 仅供比对旧口径
     if(iv!=null){ inv+=iv; hasInv=true; }
     daily+=(c.dailySO||0); });
   return {n:n,inv:hasInv?inv:null,daily:daily,dosCur:(hasInv&&daily>0)?Math.round(inv/daily):null};
@@ -485,7 +485,7 @@ C.exemptThreshold=function(exempt,line,model){
   return num(exempt.global);
 };
 
-/* ---------- 产品四级映射（用户 2026-08-26 附件原样内置:产品→产品系族/产品线） ---------- */
+/* ---------- 产品四级映射(产品→产品线/产品系族/系列;演示用虚构映射,新品需人工补 PRODUCT_MAP) ---------- */
 C.PRODUCT_MAP=(function(){
   const rows=[
     ['PC','Atlas','Fable','Atlas 1 2024'],
@@ -538,7 +538,7 @@ C.familyOf=function(product){
   const e=C.PRODUCT_MAP[String(product||'').trim()];
   return e?{line:e.line,family:e.family,series:e.series}:null;
 };
-/* ---------- 国家组↔国家（用户 2026-08-26 原样内置） ---------- */
+/* ---------- 国家组↔国家(演示映射) ---------- */
 C.CLUSTER={
   '巴拉圭':'巴西国家组','巴西':'巴西国家组',
   '巴拿马':'哥伦比亚国家组','厄瓜多尔':'哥伦比亚国家组','哥伦比亚':'哥伦比亚国家组',
