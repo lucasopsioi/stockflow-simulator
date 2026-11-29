@@ -33,7 +33,7 @@ npm start                   # or run it as a desktop window (Electron)
 
 The tool itself is deliberately dependency-free: the entire simulator (engine + UI) opens from disk with zero install, which is what field teams actually need. Dependencies are only for generating demo spreadsheets and the optional desktop shell.
 
-Prefer a packaged build? Grab the portable **Stockflow-Sim.exe** from [Releases](https://github.com/lucasopsioi/stockflow-simulator/releases/latest) — no install, no dependencies; it opens on the built-in sample dataset so the boards are populated from the first second. **SO-Sim.exe** (same code, same engine) is the slimmed-down sell-out-planning tool: only the SO views are exposed.
+No packaged build is published at the moment — and none is needed: open `stockflow-sim.html` in any modern browser and it starts on the built-in sample dataset, so the boards are populated from the first second.
 
 ## Source layout
 

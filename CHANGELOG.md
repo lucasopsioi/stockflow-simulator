@@ -1,6 +1,6 @@
 # Changelog
 
-Version numbers follow the in-app `APP_VER` (one increment per shipped build; the portable exe on the Releases page is built from the tagged commit). Condensed from the working notes; the Chinese original with implementation detail is in `README.zh.md`.
+Version numbers follow the in-app `APP_VER` (one increment per shipped build). Condensed from the working notes; the Chinese original with implementation detail is in `README.zh.md`.
 
 | Version | What changed |
 |---|---|
